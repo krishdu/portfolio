@@ -40,8 +40,6 @@ export const SkillsSection = () => {
     <Section
       id="skills"
       eyebrow="Skills"
-      title="AI on a foundation of scale"
-      subtitle="Generative-AI tooling built on years of production backend and distributed-systems engineering."
     >
       {featured.map((g) => (
         <Reveal key={g.title} mb={5}>

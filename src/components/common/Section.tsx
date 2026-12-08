@@ -5,7 +5,8 @@ import { Reveal } from "./Motion";
 interface SectionProps extends BoxProps {
   id: string;
   eyebrow?: string;
-  title: string;
+  /** Large heading. When omitted, the eyebrow label becomes the section heading. */
+  title?: string;
   subtitle?: ReactNode;
 }
 
@@ -15,6 +16,8 @@ export const Section = ({ id, eyebrow, title, subtitle, children, ...rest }: Sec
     <Reveal mb={{ base: 8, md: 10 }}>
       {eyebrow && (
         <Text
+          as={title ? "p" : "h2"}
+          id={title ? undefined : `${id}-title`}
           color="accent"
           fontWeight={700}
           fontSize="sm"
@@ -25,9 +28,11 @@ export const Section = ({ id, eyebrow, title, subtitle, children, ...rest }: Sec
           {eyebrow}
         </Text>
       )}
-      <Heading id={`${id}-title`} as="h2" size="xl">
-        {title}
-      </Heading>
+      {title && (
+        <Heading id={`${id}-title`} as="h2" size="xl">
+          {title}
+        </Heading>
+      )}
       {subtitle && (
         <Text mt={3} color="text.muted" fontSize="lg" maxW="2xl">
           {subtitle}
